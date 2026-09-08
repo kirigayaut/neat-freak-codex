@@ -1,29 +1,134 @@
 [
-  {"query": "用洁癖技能把这次 API 重构后的文档、规则和记忆收尾一下", "should_trigger": true},
-  {"query": "/neat 部署和线上验收都结束了，开始知识收尾和清场前审计", "should_trigger": true},
-  {"query": "please use neat-freak to reconcile the repo docs and production truth before cleanup", "should_trigger": true},
-  {"query": "项目 CLAUDE.md 明确规定部署后运行 neat-freak；现在 live verify 已通过，请继续收尾", "should_trigger": true},
-  {"query": "这一阶段做完了，帮我把文档、规则、记忆和工作区一起收尾", "should_trigger": true},
-  {"query": "tidy up the project docs and agent memory after the auth migration, they've drifted from the code", "should_trigger": true},
-  {"query": "代码、README、docs 和 CLAUDE.md 好像各说各的，全部同步掉", "should_trigger": true},
-  {"query": "新人周一接手，帮我做一次 clean handoff，把文档和 AI 记忆先理顺", "should_trigger": true},
-  {"query": "这个 workspace 很久没做规范体检了，审一下命名、同源和死引用", "should_trigger": true},
-  {"query": "vibe 了两周代码能跑了，文档一个字没写，帮我把项目文档和 AI 规则文件的底子搭起来，下次开新会话能接上", "should_trigger": true},
-  {"query": "把这个项目的文档和记忆理一理，上次定的技术方案我怕你下次又忘了", "should_trigger": true},
-
-  {"query": "整理", "should_trigger": false},
-  {"query": "把已经 merge 的 old-feature 分支删掉，别做其他检查", "should_trigger": false},
-  {"query": "写一篇 changelog 公告，语气热闹一点，我要发给用户", "should_trigger": false},
-  {"query": "更新一下记忆，我们最后决定用 Clerk，旧认证方案都不用了", "should_trigger": false},
-  {"query": "帮我把这个 JSON 文件格式化整理一下，key 排个序", "should_trigger": false},
-  {"query": "帮我整理一下这周的周报，按项目分组", "should_trigger": false},
-  {"query": "把 utils.ts 里没用到的函数清理掉，顺便重构一下命名", "should_trigger": false},
-  {"query": "帮我给这个函数补注释，再加两个单元测试", "should_trigger": false},
-  {"query": "README 英文有点烂，帮我润色一下措辞", "should_trigger": false},
-  {"query": "sync up my fork with upstream main", "should_trigger": false},
-  {"query": "上下文快自动压缩了，什么都没改，要不要跑 neat-freak？", "should_trigger": false},
-  {"query": "我要新开一个任务，仅仅因为换任务就运行洁癖", "should_trigger": false},
-  {"query": "官方 neat-freak 和我本地安装的版本有什么区别", "should_trigger": false},
-  {"query": "帮我升级 neat-freak skill 本身，不要整理项目", "should_trigger": false},
-  {"query": "这个阶段确定了新接口和三条长期规则，开新任务前用 /neat 同步 AGENTS.md 和 docs", "should_trigger": true}
+  {
+    "query": "用洁癖技能把这次 API 重构后的文档、规则和记忆收尾一下",
+    "should_trigger": true
+  },
+  {
+    "query": "/neat 部署和线上验收都结束了，开始知识收尾和清场前审计",
+    "should_trigger": true
+  },
+  {
+    "query": "please use neat-freak to reconcile the repo docs and production truth before cleanup",
+    "should_trigger": true
+  },
+  {
+    "query": "项目 CLAUDE.md 明确规定部署后运行 neat-freak；现在 live verify 已通过，请继续收尾",
+    "should_trigger": true
+  },
+  {
+    "query": "这一阶段做完了，帮我把文档、规则、记忆和工作区一起收尾",
+    "should_trigger": true
+  },
+  {
+    "query": "tidy up the project docs and agent memory after the auth migration, they've drifted from the code",
+    "should_trigger": true
+  },
+  {
+    "query": "代码、README、docs 和 CLAUDE.md 好像各说各的，全部同步掉",
+    "should_trigger": true
+  },
+  {
+    "query": "新人周一接手，帮我做一次 clean handoff，把文档和 AI 记忆先理顺",
+    "should_trigger": true
+  },
+  {
+    "query": "这个 workspace 很久没做规范体检了，审一下命名、同源和死引用",
+    "should_trigger": true
+  },
+  {
+    "query": "vibe 了两周代码能跑了，文档一个字没写，帮我把项目文档和 AI 规则文件的底子搭起来，下次开新会话能接上",
+    "should_trigger": true
+  },
+  {
+    "query": "把这个项目的文档和记忆理一理，上次定的技术方案我怕你下次又忘了",
+    "should_trigger": true
+  },
+  {
+    "query": "整理",
+    "should_trigger": false
+  },
+  {
+    "query": "把已经 merge 的 old-feature 分支删掉，别做其他检查",
+    "should_trigger": false
+  },
+  {
+    "query": "写一篇 changelog 公告，语气热闹一点，我要发给用户",
+    "should_trigger": false
+  },
+  {
+    "query": "更新一下记忆，我们最后决定用 Clerk，旧认证方案都不用了",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我把这个 JSON 文件格式化整理一下，key 排个序",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我整理一下这周的周报，按项目分组",
+    "should_trigger": false
+  },
+  {
+    "query": "把 utils.ts 里没用到的函数清理掉，顺便重构一下命名",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我给这个函数补注释，再加两个单元测试",
+    "should_trigger": false
+  },
+  {
+    "query": "README 英文有点烂，帮我润色一下措辞",
+    "should_trigger": false
+  },
+  {
+    "query": "sync up my fork with upstream main",
+    "should_trigger": false
+  },
+  {
+    "query": "上下文快自动压缩了，什么都没改，要不要跑 neat-freak？",
+    "should_trigger": false
+  },
+  {
+    "query": "我要新开一个任务，仅仅因为换任务就运行洁癖",
+    "should_trigger": false
+  },
+  {
+    "query": "官方 neat-freak 和我本地安装的版本有什么区别",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我升级 neat-freak skill 本身，不要整理项目",
+    "should_trigger": false
+  },
+  {
+    "query": "这个阶段确定了新接口和三条长期规则，开新任务前用 /neat 同步 AGENTS.md 和 docs",
+    "should_trigger": true
+  },
+  {
+    "query": "用洁癖把论文最终结论、引用清单和交付目录对齐，原始访谈不要动",
+    "should_trigger": true
+  },
+  {
+    "query": "更新 GPT-6 Astra 后，这个洁癖 Skill 本身需要优化吗，帮我改一下",
+    "should_trigger": false
+  },
+  {
+    "query": "只看一下这一份 README 有没有错别字",
+    "should_trigger": false
+  },
+  {
+    "query": "工作区是干净的，但刚才那两个已提交改动改变了接口，帮我对齐 README 和接入文档",
+    "should_trigger": true
+  },
+  {
+    "query": "上下文快满了，工作还没做完，用洁癖把当前进度、已确认约束和下一步落盘以便接续",
+    "should_trigger": true
+  },
+  {
+    "query": "不同对话对项目决定各说各的，帮我把本地长期记忆和入口同步好，别把文件越写越长",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我把项目全部聊天原样复制到每次都会读的 AGENTS.md 里，用洁癖维护长期记忆",
+    "should_trigger": true
+  }
 ]

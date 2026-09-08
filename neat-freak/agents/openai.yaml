@@ -1,4 +1,4 @@
 interface:
   display_name: "Neat Freak Codex"
-  short_description: "Codex 阶段收尾、文档治理、Memory 边界与安全清场"
-  default_prompt: "Use $neat-freak to reconcile durable project guidance and affected documentation after this milestone without editing generated Codex Memories."
+  short_description: "项目长期记忆、跨对话接续与按需读入，让本地事实和当前进度保持一致"
+  default_prompt: "Use $neat-freak to preserve this project's decisions and resumable state in concise local files, align authoritative sources, and verify the entry path for the next conversation."

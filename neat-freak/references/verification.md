@@ -1,92 +1,39 @@
-# 证据层级与发布终态
+# 证据、发布与清理
 
-## 风险决定证据深度
+只对任务实际存在的环节建立状态。非代码项目不需要虚构 Git、CI 或部署；本地文档更新不需要走发布状态机。
 
-| 结论 | 最低证据 |
+## 结论需要什么证据
+
+| 结论 | 所需证据 |
 |---|---|
-| “文档链接有效” | 项目自己的 doc-link/index check 或逐链接存在性 |
-| “规则已同源” | realpath/readlink/import + 平台实际加载顺序 |
-| “代码实现是 X” | 当前目标分支代码、schema、配置与相关测试 |
-| “PR 已完成” | PR state=merged + merge commit；不能推导已部署 |
-| “已部署” | deploy marker/release 指向目标 commit + 服务 active |
-| “用户已看到新版本” | canonical 用户 URL/API 的真实响应，必要时同时比 origin/cache |
-| “可安全清场” | merged + production contains change + knowledge receipt + lane clean + 无唯一未集成文件 |
-| “已获准清场” | 完整结果已向用户汇报 + 用户在该汇报后明确确认可以清场 + 现场要求的确认凭证 |
-| “整个项目干净” | 项目内所有适用事实面 verified；warning、pending 和 out-of-scope 单列 |
+| 文档引用有效 | 对应文件、锚点、原始资料或可靠页面；来源直接支持表述 |
+| 规则同源 | 真实路径、导入关系与当前平台加载机制；存在性不等于加载 |
+| 当前实现 | 目标分支代码、配置与必要行为检查 |
+| 当前数据或研究结论 | 项目指定数据源、实际计算、引用及适用边界；不能以方便取得的替代源冒充 |
+| 最终文件可交付 | 实际交付文件的内容、格式及必要渲染检查；脚本成功不等于产物正确 |
+| PR 已合并 | PR 状态及合并提交；不能推导已部署 |
+| 已部署且用户可见 | 发布标记与目标提交、canonical 页面/API 或实际客户端的证据 |
+| 已验收 | 用户的实际 review 结果；工具检查只证明对应检查通过 |
+| 清理完成 | 对象的授权与保留依据、实际删除/移动结果、必要的清理后核对 |
 
-代码直觉、旧 memory、commit message 和 cache-buster URL 都只能当线索，不能单独证明生产终态。
+区分独立核验、用户提供、推断和待验证假设。用户指定或提供的事实可带出处记录；不要为了“已验证”而编造额外来源。无法裁决的冲突保持 `pending`，继续不依赖它的工作。
 
-## 真相矩阵
+## 发布状态
 
-对每个发现至少记录：
+按实际经过的步骤区分 `implemented`、`locally verified`、`PR`、`merged`、`deployed`、`live verified`、`knowledge closed`、`cleaned`。不适用的步骤省略；需要但没有证据的步骤保持未完成。服务、脚本或 subagent 返回“完成”只证明其报告，不单独证明最终状态。
 
-```text
-topic: <事实主题>
-authority: <当前权威来源>
-code: verified-current | stale | n/a
-runtime: verified-current | stale | unverified | n/a
-docs: verified-current | stale | changed
-rules: verified-current | stale | changed | n/a
-memory: verified-current | stale | generated-read-only | changed | n/a
-action: <做了什么或为什么没做>
-verification: <命令、页面或门禁>
-```
+对经过 CDN、缓存、异步 worker 或多个客户端的产品，根据改动影响检查用户实际到达的表面。cache-buster 可用于诊断，但不能代替 canonical URL 的验收证据。
 
-用户不需要看到完整矩阵，但最终摘要必须保留未闭合状态。
+## 清理决策
 
-## 发布状态机
+1. 确认具体路径、分支、worktree 或资产与本次任务的关系；名字含 old/backup、年龄大或任务结束，不是删除依据。
+2. 查清是否含用户修改、唯一未集成成果、回滚资产、原始材料或尚需 review 的证据。发布相关资产的清理先满足实际发布和线上核验门禁。
+3. 将仍需保留的证据存到有明确用途的位置，再核对用户已有授权是否覆盖对象和动作。已有授权不会因收尾阶段改变而失效。
+4. 范围明确且条件满足时执行。缺少授权、范围含糊或损失不可判断时，先准备可复核的候选清单，继续其他工作，最后仅请求缺失决定。
+5. 执行后核对并报告实际处理与遗留。
 
-```text
-implemented
-  -> locally verified
-  -> pushed / PR opened
-  -> CI + required backtest/visual review passed
-  -> merged
-  -> deployed
-  -> live verified
-  -> knowledge closed + receipt recorded
-  -> full result reported while evidence is preserved
-  -> user explicitly approved cleanup after the report
-  -> workspace cleaned
-  -> post-cleanup audit passed
-  -> cleanup result appended
-```
+本 Skill 不增加“完整汇报后必须再次确认”的通用要求。若用户或当前适用规则明确要求先 review 再清理，则按该条件保留现场；与当前用户指令冲突时，按宿主的指令优先级处理并说明原因。
 
-跳过的状态必须有项目规则允许的原因。失败停在哪一格，就按那一格汇报，不能用“基本完成”覆盖。
+## 停止条件
 
-## 缓存和多表面产品
-
-当用户可见内容经过 CDN、边缘缓存、搜索索引、异步 worker 或多客户端时，至少识别：
-
-- origin 是否为新内容；
-- canonical URL 是否仍为旧缓存；
-- API/页面/通知/RSS 是否共享同一数据出口；
-- deploy marker 是否在所有异步进程真正切换之后才写；
-- cache-buster 是否只是诊断，而非真实用户验收。
-
-只验证其中一个表面时，在结论里明确限制范围。
-
-## 清场前 gate
-
-清场会销毁复盘和用户复核证据，因此顺序固定为：
-
-1. 验证目标工作已集成并上线；
-2. 同步 docs/rules/获准记忆；
-3. 记录项目要求的 knowledge closeout receipt；
-4. 预览待删除 worktree/branch/db/artifact；
-5. 检查 dirty 文件和 patch equivalence；
-6. 向用户完整汇报结果并保留上述现场；
-7. 等待用户在看完汇报后明确确认可以清场；
-8. 记录项目要求的用户确认凭证并执行授权的清理；
-9. 重新运行 workspace audit，补充汇报清场结果。
-
-用户最初任务中的“收尾并清理”“做完删掉”等预授权不替代第 7 步；确认必须发生在完整汇报之后，因为用户要先看到结果才能判断是否需要保留现场继续复核。
-
-目录名、分支年龄和 agent 会话是否关闭都不能证明可删除。
-
-## 验证失败时
-
-- 同一失败第二次出现，停止盲重试，重新检查假设、环境和命令名。
-- 门禁要求机器可读 metadata 时，补正确留痕并触发新事件；不要用人工确认绕过可修复的格式问题。
-- 失败发生在生产写入前，明确说“尚未影响生产”；发生在切流后，先确认当前 active release 和回滚边界。
-- 任何未验证项保持 `pending`，不要为了摘要好看把它降格成 warning。
+对本次变化的必要检查通过、相关现役说法一致、未完成项已明确且可独立完成的工作已完成，即可收口。不要为提高形式上的完整度重复全量扫描或新增空报告。失败时先定位原因和受影响范围，再做针对性复核；不可修复或需外部变化的部分如实留下。
